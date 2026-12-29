@@ -1,11 +1,24 @@
-cmake_minimum_required (VERSION 3.12)
-project (oscpp VERSION 0.1.0 LANGUAGES CXX)
+cmake_minimum_required (VERSION 3.13)
+project (oscpp VERSION 0.2.0 LANGUAGES CXX)
 
 option (BUILD_TESTS "Build tests" OFF)
+option (OSCPP_SANITIZE "Build with the address and undefined behaviour sanitizers (GCC and Clang)" OFF)
+
+if (OSCPP_SANITIZE)
+    add_compile_options (-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+    add_link_options (-fsanitize=address,undefined)
+endif()
+
+function (oscpp_enable_warnings target)
+    if (MSVC)
+        target_compile_options (${target} PRIVATE /W4)
+    else()
+        target_compile_options (${target} PRIVATE -Wall -Wextra -Wshadow)
+    endif()
+endfunction()
 
 add_subdirectory (core)
-
-# transport/ is not built yet: it still depends on JUCE.
+add_subdirectory (transport)
 
 if (BUILD_TESTS)
     enable_testing()

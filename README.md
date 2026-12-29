@@ -1,24 +1,51 @@
-# OSC++ #
+# OSC++
 
+A portable C++17 library for [Open Sound Control](https://opensoundcontrol.stanford.edu/spec-1_0.html). It encodes and decodes OSC 1.0 messages and bundles, including all of the optional argument types, and provides SLIP framing for sending OSC over serial connections.
 
-OSC++ is a portable modern C++ OSC library implementing the OSC 1.0 specification including all optional argument types. The library also includes SLIP helpers for encoding and decoding OSC packets via unframed protocols such as UART/serial as required by the OSC 1.1 specification.
+Inspired by Seb Madgwick's [OSC99](https://github.com/xioTechnologies/OSC99).
 
-The following definitions may be modified in OscCommon.h as required by the user application: LITTLE_ENDIAN_PLATFORM, MAX_TRANSPORT_SIZE, OSC_ERROR_MESSAGES_ENABLED.
+## Using it
 
-Inspired by Seb Madgwick's OSC99
-https://github.com/xioTechnologies/OSC99
+```cpp
+#include <oscpp/Bundle.h>
+
+// Encoding
+osc::Message message ("/synth/filter", 440.0f, "lowpass", 2);
+std::vector<char> data = message.encode();
+
+// Decoding a message or bundle
+if (auto packet = osc::Packet::decode (data.data(), data.size()))
+    packet->forEachMessage ([] (const osc::Message& m, osc::TimeTag timeTag)
+    {
+        if (m.getNumberOfArguments() > 0 && m[0].isFloat32())
+            use (m.getAddressPattern(), m[0].getFloat32());
+    });
+else
+    std::cerr << osc::getDescription (packet.getError());
+```
+
+Check an argument's type before reading it: reading the wrong type throws `std::bad_variant_access`.
+
+With CMake:
+
+```cmake
+add_subdirectory (oscpp)
+target_link_libraries (your_target PRIVATE oscpp::core)
+```
 
 ## Layout
 
-- `core/` - messages, bundles, arguments, addresses and SLIP. No dependencies. CMake target: `oscpp::core`
-- `transport/` - the connection interface, with UDP in `udp/` and serial in `serial/`. Not built by CMake yet, as it still depends on JUCE
-- `tests/` - unit tests for `core/`
+- `core/` - messages, bundles, arguments and addresses. No dependencies. CMake target: `oscpp::core`
+- `transport/slip/` - SLIP framing, for sending packets over streams such as serial. No dependencies, so it can be used on its own. CMake target: `oscpp::slip`
+- `transport/udp/` and `transport/serial/` - UDP and serial connections. These are waiting to be rewritten without JUCE and aren't built yet
+- `tests/` - unit tests
 
-## To Run Tests
+## Running the tests
 
-To run the tests via cmake...
+```
+cmake -S . -B build -DBUILD_TESTS=ON
+cmake --build build
+ctest --test-dir build -C Debug --output-on-failure
+```
 
-    mkdir build && cd build
-    cmake .. -DBUILD_TESTS=ON
-    cmake --build .
-    ctest -C Debug -VV
+Add `-DOSCPP_SANITIZE=ON` to check for memory errors and undefined behaviour with GCC or Clang.

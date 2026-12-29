@@ -1,5 +1,5 @@
 #include "doctest.h"
-#include <OscBundle.h>
+#include "TestHelpers.h"
 
 //=============================================================
 TEST_SUITE ("OscBundleTests")
@@ -8,14 +8,14 @@ TEST_SUITE ("OscBundleTests")
     {
         {//valid but empty bundle
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isEmpty(), true);
             CHECK_EQ (b.isValid(), true);
             CHECK_EQ (b.size(), 0);
         }
         {//invalid empty bundle
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isValid(), false);
             CHECK_EQ (b.isEmpty(), true);
             CHECK_EQ (b.size(), 0);
@@ -23,20 +23,20 @@ TEST_SUITE ("OscBundleTests")
         {//bundle containing one message: /t
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x08,0x2F,0x74,0x00,0x00,0x2C,0x00,0x00,0x00};
             
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 1);
-            OscMessage m (b[0].getAsMessage());
+            osc::Message m (b[0].getAsMessage());
             CHECK_EQ (m.getAddressPattern(), "/t");
             CHECK_EQ (m.getNumberOfArguments(), 0);
         }
         {//bundle containing one message with 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00};
             
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 1);
-            OscMessage m (b[0].getAsMessage());
+            osc::Message m (b[0].getAsMessage());
             CHECK_EQ (m.getAddressPattern(), "/t");
             CHECK_EQ (m.getNumberOfArguments(), 5);
             CHECK_EQ (m[0].isInt32(), true);
@@ -52,10 +52,10 @@ TEST_SUITE ("OscBundleTests")
         }
         {//bundle containing two messages both 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00};
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 2);
-            OscMessage m (b[0].getAsMessage());
+            osc::Message m (b[0].getAsMessage());
             CHECK_EQ (m.getAddressPattern(), "/t");
             CHECK_EQ (m.getNumberOfArguments(), 5);
             CHECK_EQ (m[0].isInt32(), true);
@@ -68,7 +68,7 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (m[3].getFloat64(), 4.0);
             CHECK_EQ (m[4].isString(), true);
             CHECK_EQ (m[4].getString(), "Boom");
-            OscMessage m2 (b[1].getAsMessage());
+            osc::Message m2 (b[1].getAsMessage());
             CHECK_EQ (m2.getAddressPattern(), "/t");
             CHECK_EQ (m2.getNumberOfArguments(), 5);
             CHECK_EQ (m2[0].isInt32(), true);
@@ -86,31 +86,29 @@ TEST_SUITE ("OscBundleTests")
         {//nested empty bundle
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x10,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
             
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isValid(), true);
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isBundle(), true);
-            OscBundle& bNest (b[0].getAsBundle());
-            CHECK_EQ (bNest.isValid(), true);
+            osc::Bundle& bNest (b[0].getAsBundle());
             CHECK_EQ (bNest.isEmpty(), true);
         }
         
         {//bundle containing a bundle containing a message 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x40,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00};
             
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isValid(), true);
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isBundle(), true);
             
-            OscBundle& bNest (b[0].getAsBundle());
-            CHECK_EQ (bNest.isValid(), true);
+            osc::Bundle& bNest (b[0].getAsBundle());
             CHECK_EQ (bNest.isEmpty(), false);
             CHECK_EQ (bNest.size(), 1);
             
-            OscMessage& m (bNest[0].getAsMessage());
+            osc::Message& m (bNest[0].getAsMessage());
             CHECK_EQ (m.getAddressPattern(), "/t");
             CHECK_EQ (m.getNumberOfArguments(), 5);
             CHECK_EQ (m[0].isInt32(), true);
@@ -128,19 +126,18 @@ TEST_SUITE ("OscBundleTests")
         {//bundle containing a bundle containing a 2 messages each 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x70,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00};
             
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isValid(), true);
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isBundle(), true);
             
-            OscBundle& bNest (b[0].getAsBundle());
-            CHECK_EQ (bNest.isValid(), true);
+            osc::Bundle& bNest (b[0].getAsBundle());
             CHECK_EQ (bNest.isEmpty(), false);
             CHECK_EQ (bNest.size(), 2);
             
             {
-            OscMessage& m (bNest[0].getAsMessage());
+            osc::Message& m (bNest[0].getAsMessage());
             CHECK_EQ (m.getAddressPattern(), "/t");
             CHECK_EQ (m.getNumberOfArguments(), 5);
             CHECK_EQ (m[0].isInt32(), true);
@@ -155,7 +152,7 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (m[4].getString(), "Boom");
             }
             
-            OscMessage& m (bNest[1].getAsMessage());
+            osc::Message& m (bNest[1].getAsMessage());
             CHECK_EQ (m.getAddressPattern(), "/t");
             CHECK_EQ (m.getNumberOfArguments(), 5);
             CHECK_EQ (m[0].isInt32(), true);
@@ -173,20 +170,19 @@ TEST_SUITE ("OscBundleTests")
         {//bundle containing 2 bundles each containing 2 messages each 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x70,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x70,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00};
             
-            OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+            auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
             CHECK_EQ (b.isValid(), true);
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 2);
             CHECK_EQ (b[0].isBundle(), true);
             
             {
-                OscBundle& bNest (b[0].getAsBundle());
-                CHECK_EQ (bNest.isValid(), true);
+                osc::Bundle& bNest (b[0].getAsBundle());
                 CHECK_EQ (bNest.isEmpty(), false);
                 CHECK_EQ (bNest.size(), 2);
                 
                 {
-                    OscMessage& m (bNest[0].getAsMessage());
+                    osc::Message& m (bNest[0].getAsMessage());
                     CHECK_EQ (m.getAddressPattern(), "/t");
                     CHECK_EQ (m.getNumberOfArguments(), 5);
                     CHECK_EQ (m[0].isInt32(), true);
@@ -201,7 +197,7 @@ TEST_SUITE ("OscBundleTests")
                     CHECK_EQ (m[4].getString(), "Boom");
                 }
                 
-                OscMessage& m (bNest[1].getAsMessage());
+                osc::Message& m (bNest[1].getAsMessage());
                 CHECK_EQ (m.getAddressPattern(), "/t");
                 CHECK_EQ (m.getNumberOfArguments(), 5);
                 CHECK_EQ (m[0].isInt32(), true);
@@ -216,13 +212,12 @@ TEST_SUITE ("OscBundleTests")
                 CHECK_EQ (m[4].getString(), "Boom");
             }
             {
-                OscBundle& bNest (b[1].getAsBundle());
-                CHECK_EQ (bNest.isValid(), true);
+                osc::Bundle& bNest (b[1].getAsBundle());
                 CHECK_EQ (bNest.isEmpty(), false);
                 CHECK_EQ (bNest.size(), 2);
                 
                 {
-                    OscMessage& m (bNest[0].getAsMessage());
+                    osc::Message& m (bNest[0].getAsMessage());
                     CHECK_EQ (m.getAddressPattern(), "/t");
                     CHECK_EQ (m.getNumberOfArguments(), 5);
                     CHECK_EQ (m[0].isInt32(), true);
@@ -237,7 +232,7 @@ TEST_SUITE ("OscBundleTests")
                     CHECK_EQ (m[4].getString(), "Boom");
                 }
                 
-                OscMessage& m (bNest[1].getAsMessage());
+                osc::Message& m (bNest[1].getAsMessage());
                 CHECK_EQ (m.getAddressPattern(), "/t");
                 CHECK_EQ (m.getNumberOfArguments(), 5);
                 CHECK_EQ (m[0].isInt32(), true);
@@ -257,10 +252,8 @@ TEST_SUITE ("OscBundleTests")
     TEST_CASE ("OscBundleEncodeTests")
     {
         {
-            OscBundle b;
-            CHECK_EQ (b.isBundle(), true);
+            osc::Bundle b (osc::TimeTag (0));
             CHECK_EQ (b.isEmpty(), true);
-            CHECK_EQ (b.isValid(), true);
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
             std::vector<char> encodedData (sizeof (data));
             const size_t bytesWritten = b.encode (encodedData.data(), encodedData.size());
@@ -272,9 +265,9 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {
-            OscMessage m ("/t");
-            OscBundle b;
-            b.addMessage (m);
+            osc::Message m ("/t");
+            osc::Bundle b (osc::TimeTag (0));
+            b.add (m);
             
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isMessage(), true);
@@ -295,14 +288,14 @@ TEST_SUITE ("OscBundleTests")
 
         {//bundle containing one message with 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
             {
-                OscMessage m ("/t");
+                osc::Message m ("/t");
                 m.addInt32 (1);
                 m.addInt64 (2);
                 m.addFloat32 (3.f);
                 m.addFloat64 (4.0);
                 m.addString ("Boom");
-                OscBundle b;
-                b.addMessage (m);
+                osc::Bundle b (osc::TimeTag (0));
+                b.add (m);
                 
                 CHECK_EQ (b.size(), 1);
                 CHECK_EQ (b[0].isMessage(), true);
@@ -334,15 +327,15 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//bundle containing two messages both 5 arguments: /t 1(int32) 2(int64) 2.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage m ("/t");
+            osc::Message m ("/t");
             m.addInt32 (1);
             m.addInt64 (2);
             m.addFloat32 (3.f);
             m.addFloat64 (4.0);
             m.addString ("Boom");
-            OscBundle b;
-            b.addMessage (m);
-            b.addMessage (m);
+            osc::Bundle b (osc::TimeTag (0));
+            b.add (m);
+            b.add (m);
             
             CHECK_EQ (b.size(), 2);
             CHECK_EQ (b[0].isMessage(), true);
@@ -389,16 +382,14 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//nested empty bundle
-            OscBundle bToAdd;
-            OscBundle b;
-            b.addBundle (bToAdd);
+            osc::Bundle bToAdd (osc::TimeTag (0));
+            osc::Bundle b (osc::TimeTag (0));
+            b.add (bToAdd);
             
-            CHECK_EQ (b.isValid(), true);
             CHECK_EQ (b.isEmpty(), false);
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isBundle(), true);
-            OscBundle& bNest (b[0].getAsBundle());
-            CHECK_EQ (bNest.isValid(), true);
+            osc::Bundle& bNest (b[0].getAsBundle());
             CHECK_EQ (bNest.isEmpty(), true);
             
             char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x10,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
@@ -414,16 +405,16 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//bundle containing a bundle containing a message 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage mToAdd ("/t");
+            osc::Message mToAdd ("/t");
             mToAdd.addInt32 (1);
             mToAdd.addInt64 (2);
             mToAdd.addFloat32 (3.f);
             mToAdd.addFloat64 (4.0);
             mToAdd.addString ("Boom");
-            OscBundle bToAdd;
-            bToAdd.addMessage (mToAdd);
-            OscBundle b;
-            b.addBundle (bToAdd);
+            osc::Bundle bToAdd (osc::TimeTag (0));
+            bToAdd.add (mToAdd);
+            osc::Bundle b (osc::TimeTag (0));
+            b.add (bToAdd);
             
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isMessage(), false);
@@ -460,17 +451,17 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//bundle containing a bundle containing a 2 messages each 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage mToAdd ("/t");
+            osc::Message mToAdd ("/t");
             mToAdd.addInt32 (1);
             mToAdd.addInt64 (2);
             mToAdd.addFloat32 (3.f);
             mToAdd.addFloat64 (4.0);
             mToAdd.addString ("Boom");
-            OscBundle bToAdd;
-            bToAdd.addMessage (mToAdd);
-            bToAdd.addMessage (mToAdd);
-            OscBundle b;
-            b.addBundle (bToAdd);
+            osc::Bundle bToAdd (osc::TimeTag (0));
+            bToAdd.add (mToAdd);
+            bToAdd.add (mToAdd);
+            osc::Bundle b (osc::TimeTag (0));
+            b.add (bToAdd);
             
             CHECK_EQ (b.size(), 1);
             CHECK_EQ (b[0].isMessage(), false);
@@ -523,18 +514,18 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//bundle containing 2 bundles each containing 2 messages each 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage mToAdd ("/t");
+            osc::Message mToAdd ("/t");
             mToAdd.addInt32 (1);
             mToAdd.addInt64 (2);
             mToAdd.addFloat32 (3.f);
             mToAdd.addFloat64 (4.0);
             mToAdd.addString ("Boom");
-            OscBundle bToAdd;
-            bToAdd.addMessage (mToAdd);
-            bToAdd.addMessage (mToAdd);
-            OscBundle b;
-            b.addBundle (bToAdd);
-            b.addBundle (bToAdd);
+            osc::Bundle bToAdd (osc::TimeTag (0));
+            bToAdd.add (mToAdd);
+            bToAdd.add (mToAdd);
+            osc::Bundle b (osc::TimeTag (0));
+            b.add (bToAdd);
+            b.add (bToAdd);
             
             CHECK_EQ (b.size(), 2);
             CHECK_EQ (b[0].isMessage(), false);
@@ -626,15 +617,15 @@ TEST_SUITE ("OscBundleTests")
     TEST_CASE ("OscBundleCopyAssignMoveTests")
     {
         {//copy bundle containing 2 message then bundle containing 2 bundles each containing 2 messages messages all have 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage m ("/t");
+            osc::Message m ("/t");
             m.addInt32 (1);
             m.addInt64 (2);
             m.addFloat32 (3.f);
             m.addFloat64 (4.0);
             m.addString ("Boom");
-            OscBundle bCmm;
-            bCmm.addMessage (m);
-            bCmm.addMessage (m);
+            osc::Bundle bCmm (osc::TimeTag (0));
+            bCmm.add (m);
+            bCmm.add (m);
             
             CHECK_EQ (bCmm.size(), 2);
             CHECK_EQ (bCmm[0].isBundle(), false);
@@ -671,7 +662,7 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bCmm[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bCmm[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bCmmCopy (bCmm);
+            osc::Bundle bCmmCopy (bCmm);
             
             CHECK_EQ (bCmmCopy.size(), 2);
             CHECK_EQ (bCmmCopy[0].isBundle(), false);
@@ -708,9 +699,9 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bCmmCopy[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bCmmCopy[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bNested;
-            bNested.addBundle (bCmm);
-            bNested.addBundle (bCmm);
+            osc::Bundle bNested (osc::TimeTag (0));
+            bNested.add (bCmm);
+            bNested.add (bCmm);
             
             CHECK_EQ (bNested.size(), 2);
             CHECK_EQ (bNested[0].isMessage(), false);
@@ -786,7 +777,7 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bNested[1].getAsBundle()[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bNested[1].getAsBundle()[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bNestedCopy (bNested);
+            osc::Bundle bNestedCopy (bNested);
             
             CHECK_EQ (bNestedCopy.size(), 2);
             CHECK_EQ (bNestedCopy[0].isMessage(), false);
@@ -864,15 +855,15 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//assign bundle containing 2 message then bundle containing 2 bundles each containing 2 messages messages all have 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage m ("/t");
+            osc::Message m ("/t");
             m.addInt32 (1);
             m.addInt64 (2);
             m.addFloat32 (3.f);
             m.addFloat64 (4.0);
             m.addString ("Boom");
-            OscBundle bCmm;
-            bCmm.addMessage (m);
-            bCmm.addMessage (m);
+            osc::Bundle bCmm (osc::TimeTag (0));
+            bCmm.add (m);
+            bCmm.add (m);
             
             CHECK_EQ (bCmm.size(), 2);
             CHECK_EQ (bCmm[0].isBundle(), false);
@@ -909,7 +900,7 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bCmm[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bCmm[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bCmmCopy = bCmm;
+            osc::Bundle bCmmCopy = bCmm;
             
             CHECK_EQ (bCmmCopy.size(), 2);
             CHECK_EQ (bCmmCopy[0].isBundle(), false);
@@ -946,9 +937,9 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bCmmCopy[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bCmmCopy[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bNested;
-            bNested.addBundle (bCmm);
-            bNested.addBundle (bCmm);
+            osc::Bundle bNested (osc::TimeTag (0));
+            bNested.add (bCmm);
+            bNested.add (bCmm);
             
             CHECK_EQ (bNested.size(), 2);
             CHECK_EQ (bNested[0].isMessage(), false);
@@ -1024,7 +1015,7 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bNested[1].getAsBundle()[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bNested[1].getAsBundle()[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bNestedCopy = bNested;
+            osc::Bundle bNestedCopy = bNested;
             
             CHECK_EQ (bNestedCopy.size(), 2);
             CHECK_EQ (bNestedCopy[0].isMessage(), false);
@@ -1102,15 +1093,15 @@ TEST_SUITE ("OscBundleTests")
         }
         
         {//move bundle containing 2 messages each with 5 arguments: /t 1(int32) 2(int64) 3.f(float32) 4.0(float64) "Boom"(string)
-            OscMessage m ("/t");
+            osc::Message m ("/t");
             m.addInt32 (1);
             m.addInt64 (2);
             m.addFloat32 (3.f);
             m.addFloat64 (4.0);
             m.addString ("Boom");
-            OscBundle bCmm;
-            bCmm.addMessage (m);
-            bCmm.addMessage (m);
+            osc::Bundle bCmm (osc::TimeTag (0));
+            bCmm.add (m);
+            bCmm.add (m);
             
             CHECK_EQ (bCmm.size(), 2);
             CHECK_EQ (bCmm[0].isBundle(), false);
@@ -1147,9 +1138,8 @@ TEST_SUITE ("OscBundleTests")
             CHECK_EQ (bCmm[1].getAsMessage()[3].getFloat64(), 4.0);
             CHECK_EQ (bCmm[1].getAsMessage()[4].getString(), "Boom");
             
-            OscBundle bCmmCopy (std::move (bCmm));
+            osc::Bundle bCmmCopy (std::move (bCmm));
             CHECK_EQ (bCmm.isEmpty(), true);
-            CHECK_EQ (bCmm.isValid(), false);
             
             CHECK_EQ (bCmmCopy.size(), 2);
             CHECK_EQ (bCmmCopy[0].isBundle(), false);
@@ -1194,7 +1184,7 @@ TEST_SUITE ("OscBundleTests")
         
         char data[] = {0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x70,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x70,0x23,0x62,0x75,0x6E,0x64,0x6C,0x65,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x2C,0x2F,0x74,0x00,0x00,0x2C,0x69,0x68,0x66,0x64,0x73,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x02,0x40,0x40,0x00,0x00,0x40,0x10,0x00,0x00,0x00,0x00,0x00,0x00,0x42,0x6F,0x6F,0x6D,0x00,0x00,0x00,0x00};
         
-        OscBundle b = OscBundle::createFromEncodedData (data, sizeof (data));
+        auto b = decodeForTest<osc::Bundle> (data, sizeof (data));
         
         int outerBundleCounter = 0;
         int innerBundleCounter = 0;
@@ -1203,14 +1193,14 @@ TEST_SUITE ("OscBundleTests")
         for (const auto& co : b)
         {
             outerBundleCounter++;
-            CHECK_EQ (co->isBundle(), true);
-            for (const auto& ci : co->getAsBundle())
+            CHECK_EQ (co.isBundle(), true);
+            for (const auto& ci : co.getAsBundle())
             {
                 innerBundleCounter++;
-                CHECK_EQ (ci->isMessage(), true);
-                for (const auto& a : ci->getAsMessage())
+                CHECK_EQ (ci.isMessage(), true);
+                for (const auto& a : ci.getAsMessage())
                 {
-                    CHECK_EQ (a.getType() != 0, true);//just to stop warning
+                    (void) a;
                     messageCounter++;
                 }
             }
@@ -1223,34 +1213,34 @@ TEST_SUITE ("OscBundleTests")
 
     TEST_CASE ("OscBundleEqualityTests")
     {
-        OscMessage m1 ("/address", 1, 2.f, 3.0, "four");
-        OscMessage m2 ("/address", 1, 2.f, 3.0, "four");
-        OscMessage m3 ("/addrest", 1, 2.f, 3.0, "four");
-        OscMessage m4 ("/address", 2, 2.f, 3.0, "four");
-        OscMessage m5 ("/address", 1, 3.f, 3.0, "four");
-        OscMessage m6 ("/address", 1, 2.f, 4.0, "four");
-        OscMessage m7 ("/address", 1, 2.f, 3.0, "five");
+        osc::Message m1 ("/address", 1, 2.f, 3.0, "four");
+        osc::Message m2 ("/address", 1, 2.f, 3.0, "four");
+        osc::Message m3 ("/addrest", 1, 2.f, 3.0, "four");
+        osc::Message m4 ("/address", 2, 2.f, 3.0, "four");
+        osc::Message m5 ("/address", 1, 3.f, 3.0, "four");
+        osc::Message m6 ("/address", 1, 2.f, 4.0, "four");
+        osc::Message m7 ("/address", 1, 2.f, 3.0, "five");
         
-        OscBundle b1;
-        b1.addMessage (m1);
+        osc::Bundle b1 (osc::TimeTag (0));
+        b1.add (m1);
         
-        OscBundle b2;
-        b2.addMessage (m2);
+        osc::Bundle b2 (osc::TimeTag (0));
+        b2.add (m2);
         
-        OscBundle b3;
-        b3.addMessage (m3);
+        osc::Bundle b3 (osc::TimeTag (0));
+        b3.add (m3);
         
-        OscBundle b4;
-        b4.addMessage (m4);
+        osc::Bundle b4 (osc::TimeTag (0));
+        b4.add (m4);
         
-        OscBundle b5;
-        b5.addMessage (m5);
+        osc::Bundle b5 (osc::TimeTag (0));
+        b5.add (m5);
         
-        OscBundle b6;
-        b6.addMessage (m6);
+        osc::Bundle b6 (osc::TimeTag (0));
+        b6.add (m6);
         
-        OscBundle b7;
-        b7.addMessage (m7);
+        osc::Bundle b7 (osc::TimeTag (0));
+        b7.add (m7);
         
         CHECK_EQ (b1 == b2, true);
         CHECK_EQ (b1 == b3, false);
@@ -1265,5 +1255,52 @@ TEST_SUITE ("OscBundleTests")
         CHECK_EQ (b1 != b5, true);
         CHECK_EQ (b1 != b6, true);
         CHECK_EQ (b1 != b7, true);
+    }
+}
+
+//=============================================================
+TEST_SUITE ("Bundle behaviour")
+{
+    TEST_CASE ("Content of either type can be added")
+    {
+        osc::Bundle inner, bundle;
+        const osc::Packet packet (osc::Message ("/a", 1));
+        bundle.add (packet);
+        bundle.add (inner);
+        bundle.add (osc::Message()); // ignored, as it has no address pattern
+        REQUIRE (bundle.size() == 2);
+        CHECK (bundle[0] == packet);
+        CHECK (bundle[1].isBundle());
+    }
+
+    TEST_CASE ("Nested bundles keep their own time tags")
+    {
+        osc::Bundle inner (osc::TimeTag (20)), outer (osc::TimeTag (10));
+        inner.add (osc::Message ("/inner"));
+        outer.add (inner);
+        outer.add (osc::Message ("/outer"));
+
+        const auto data = outer.encode();
+        const auto decoded = osc::Packet::decode (data.data(), data.size());
+        REQUIRE (decoded);
+        CHECK (decoded->getAsBundle() == outer);
+
+        std::vector<std::pair<std::string, uint64_t>> visited;
+        decoded->forEachMessage ([&] (const osc::Message& message, osc::TimeTag timeTag)
+        {
+            visited.emplace_back (message.getAddressPattern(), timeTag.value);
+        });
+        CHECK (visited == std::vector<std::pair<std::string, uint64_t>> { { "/inner", 20 }, { "/outer", 10 } });
+    }
+
+    TEST_CASE ("A bundle can be reused after it is cleared")
+    {
+        osc::Bundle bundle (osc::TimeTag (5));
+        bundle.add (osc::Message ("/a"));
+        bundle.clear();
+        CHECK (bundle == osc::Bundle());
+        bundle.add (osc::Message ("/b"));
+        const auto data = bundle.encode();
+        CHECK (osc::Bundle::decode (data.data(), data.size()));
     }
 }

@@ -9,7 +9,7 @@
 //------------------------------------------------------------------------------
 // Includes
 
-#include "OscAddress.h"
+#include "Address.h"
 #include <string.h>
 
 //------------------------------------------------------------------------------
@@ -526,7 +526,7 @@ unsigned int OscAddressGetNumberOfParts(const char * oscAddressPattern) {
  * @param destinationSize Destination size that cannot be exceeded.
  * @return Error code (0 if successful).
  */
-OscError OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned int index, char * const destination, const size_t destinationSize) {
+osc::Error OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned int index, char * const destination, const size_t destinationSize) {
 
     // Advance oscAddressPattern oscAddress to start of part
     unsigned int partCount = 0;
@@ -539,7 +539,7 @@ OscError OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned
             oscAddressPattern++;
         }
         if (*oscAddressPattern == '\0') {
-            return OscErrorNotEnoughPartsInAddressPattern; // error: not enough parts in message oscAddress
+            return osc::Error::AddressPartNotFound; // error: not enough parts in message oscAddress
         }
     }
 
@@ -548,7 +548,7 @@ OscError OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned
     while (*oscAddressPattern != '\0') {
         destination[destinationIndex] = *oscAddressPattern;
         if (++destinationIndex >= destinationSize) {
-            return OscErrorDestinationTooSmall; // error: destination too small
+            return osc::Error::DestinationTooSmall; // error: destination too small
         }
         oscAddressPattern++;
         if (*oscAddressPattern == '/') {
@@ -556,7 +556,7 @@ OscError OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned
         }
     }
     destination[destinationIndex] = '\0'; // terminate as string
-    return OscErrorNone;
+    return osc::Error::None;
 }
 
 //------------------------------------------------------------------------------

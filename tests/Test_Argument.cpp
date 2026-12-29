@@ -1,15 +1,17 @@
 #include "doctest.h"
-#include <OscArgument.h>
+#include "TestHelpers.h"
+
+#include <algorithm>
 
 //=============================================================
 TEST_SUITE ("Int32Tests")
 {
     TEST_CASE ("OscArgumentInt32Tests1")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInt32 (57382);
         CHECK_EQ (argument.getInt32(), 57382);
-        CHECK_EQ (argument.getType(), OscArgument::Int32TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Int32);
         CHECK_EQ (argument.getEncodedSize(), 4);
             
         char bytes[4];
@@ -22,10 +24,10 @@ TEST_SUITE ("Int32Tests")
 
     TEST_CASE ("OscArgumentInt32Tests2")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInt32 (-4382);
         CHECK_EQ (argument.getInt32(), -4382);
-        CHECK_EQ (argument.getType(), OscArgument::Int32TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Int32);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -39,10 +41,10 @@ TEST_SUITE ("Int32Tests")
 
     TEST_CASE ("OscArgumentInt32Tests3")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInt32 (0);
         CHECK_EQ (argument.getInt32(), 0);
-        CHECK_EQ (argument.getType(), OscArgument::Int32TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Int32);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -59,10 +61,10 @@ TEST_SUITE ("Int32Tests")
         for (int i = -1000; i < 1000; i++)
         {
             // create an argument
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setInt32 (i);
             CHECK_EQ (argument1.getInt32(), i);
-            CHECK_EQ (argument1.getType(), OscArgument::Int32TypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::Int32);
             CHECK_EQ (argument1.getEncodedSize(), 4);
         }
     }
@@ -73,10 +75,10 @@ TEST_SUITE ("Float32Tests")
 {
     TEST_CASE ("OscArgumentFloat32Tests1")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setFloat32 (482.364f);
         CHECK_EQ (argument.getFloat32(), 482.364f);
-        CHECK_EQ (argument.getType(), OscArgument::Float32TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Float32);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -89,10 +91,10 @@ TEST_SUITE ("Float32Tests")
 
     TEST_CASE ("OscArgumentFloat32Tests2")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setFloat32 (-1825.2365f);
         CHECK_EQ (argument.getFloat32(), -1825.2365f);
-        CHECK_EQ (argument.getType(), OscArgument::Float32TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Float32);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -105,10 +107,10 @@ TEST_SUITE ("Float32Tests")
 
     TEST_CASE ("OscArgumentFloat32Tests3")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setFloat32 (0.f);
         CHECK_EQ (argument.getFloat32(), 0.f);
-        CHECK_EQ (argument.getType(), OscArgument::Float32TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Float32);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -124,10 +126,10 @@ TEST_SUITE ("Float32Tests")
         for (float f = -1000; f < 1000; f++)
         {
             // create an argument
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setFloat32 (f);
             CHECK_EQ (argument1.getFloat32(), f);
-            CHECK_EQ (argument1.getType(), OscArgument::Float32TypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::Float32);
             CHECK_EQ (argument1.getEncodedSize(), 4);
         }
     }
@@ -138,10 +140,10 @@ TEST_SUITE ("Int64Tests")
 {
     TEST_CASE ("OscArgumentInt64Tests1")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInt64 (1004294967295);
         CHECK_EQ (argument.getInt64(), 1004294967295);
-        CHECK_EQ (argument.getType(), OscArgument::Int64TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Int64);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -158,10 +160,10 @@ TEST_SUITE ("Int64Tests")
 
     TEST_CASE ("OscArgumentInt64Tests2")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInt64 (9223372036854775807);
         CHECK_EQ (argument.getInt64(), 9223372036854775807);
-        CHECK_EQ (argument.getType(), OscArgument::Int64TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Int64);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -178,10 +180,10 @@ TEST_SUITE ("Int64Tests")
 
     TEST_CASE ("OscArgumentInt64Tests3")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInt64 (0);
         CHECK_EQ (argument.getInt64(), 0);
-        CHECK_EQ (argument.getType(), OscArgument::Int64TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Int64);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -201,10 +203,10 @@ TEST_SUITE ("Int64Tests")
         for (int64_t i = 1000000000000; i < 1000000001000; i++)
         {
             // create an argument
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setInt64 (i);
             CHECK_EQ (argument1.getInt64(), i);
-            CHECK_EQ (argument1.getType(), OscArgument::Int64TypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::Int64);
             CHECK_EQ (argument1.getEncodedSize(), 8);
         }
     }
@@ -215,10 +217,10 @@ TEST_SUITE ("Float64Tests")
 {
     TEST_CASE ("OscArgumentFloat64Tests1")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setFloat64 (12323274882.232123214);
         CHECK_EQ (argument.getFloat64(), 12323274882.232123214);
-        CHECK_EQ (argument.getType(), OscArgument::Float64TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Float64);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -235,10 +237,10 @@ TEST_SUITE ("Float64Tests")
 
     TEST_CASE ("OscArgumentFloat64Tests2")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setFloat64 (-2748582345.2334722);
         CHECK_EQ (argument.getFloat64(), -2748582345.2334722);
-        CHECK_EQ (argument.getType(), OscArgument::Float64TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Float64);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -255,10 +257,10 @@ TEST_SUITE ("Float64Tests")
 
     TEST_CASE ("OscArgumentFloat64Tests3")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setFloat64 (0.);
         CHECK_EQ (argument.getFloat64(), 0.);
-        CHECK_EQ (argument.getType(), OscArgument::Float64TypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Float64);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -275,13 +277,13 @@ TEST_SUITE ("Float64Tests")
 
     TEST_CASE ("OscArgumentFloat64Tests4")
     {
-        for (Float64 d = 10000000; d < 10001000; d += 1.2)
+        for (double d = 10000000; d < 10001000; d += 1.2)
         {
             // create an argument
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setFloat64 (d);
             CHECK_EQ (argument1.getFloat64(), d);
-            CHECK_EQ (argument1.getType(), OscArgument::Float64TypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::Float64);
             CHECK_EQ (argument1.getEncodedSize(), 8);
         }
     }
@@ -292,13 +294,13 @@ TEST_SUITE ("TimeTagTests")
 {
     TEST_CASE ("OscArgumentTimeTagTests1")
     {
-        OscTimeTag oscTimeTag;
+        osc::TimeTag oscTimeTag;
         oscTimeTag.value = static_cast<uint64_t> (73278123512);
         
-        OscArgument argument;
+        osc::Argument argument;
         argument.setTimeTag (oscTimeTag);
         CHECK_EQ (argument.getTimeTag().value, oscTimeTag.value);
-        CHECK_EQ (argument.getType(), OscArgument::TimeTagTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::TimeTag);
         CHECK_EQ (argument.getEncodedSize(), 8);
         
         char bytes[8];
@@ -317,14 +319,14 @@ TEST_SUITE ("TimeTagTests")
     {
         for (uint64_t v = 10000000; v < 10001000; v ++)
         {
-            OscTimeTag oscTimeTag;
+            osc::TimeTag oscTimeTag;
             oscTimeTag.value = static_cast<uint64_t> (v);
             
             // create an argument
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setTimeTag (oscTimeTag);
             CHECK_EQ (argument1.getTimeTag().value, oscTimeTag.value);
-            CHECK_EQ (argument1.getType(), OscArgument::TimeTagTypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::TimeTag);
             CHECK_EQ (argument1.getEncodedSize(), 8);
         }
     }
@@ -335,10 +337,10 @@ TEST_SUITE ("CharacterTests")
 {
     TEST_CASE ("OscArgumentCharacterTests1")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setCharacter ('x');
         CHECK_EQ (argument.getCharacter(), 'x');
-        CHECK_EQ (argument.getType(), OscArgument::CharacterTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Character);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -355,10 +357,10 @@ TEST_SUITE ("CharacterTests")
         {
             char c = static_cast<char> (i);
             // create an argument
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setCharacter (c);
             CHECK_EQ (argument1.getCharacter(), c);
-            CHECK_EQ (argument1.getType(), OscArgument::CharacterTypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::Character);
             CHECK_EQ (argument1.getEncodedSize(), 4);
         }
     }
@@ -369,8 +371,8 @@ TEST_SUITE ("RgbaColourTests")
 {
     TEST_CASE ("OscArgumentRgbaTests1")
     {
-        OscArgument argument;
-        RgbaColour colour;
+        osc::Argument argument;
+        osc::RgbaColour colour;
         colour.red = static_cast<char> (255);
         colour.green = static_cast<char> (0);
         colour.blue = static_cast<char> (122);
@@ -380,7 +382,7 @@ TEST_SUITE ("RgbaColourTests")
         CHECK_EQ (argument.getRgbaColour().green, 0);
         CHECK_EQ (argument.getRgbaColour().blue, 122);
         CHECK_EQ (argument.getRgbaColour().alpha, 255);
-        CHECK_EQ (argument.getType(), OscArgument::RgbaColourTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::RgbaColour);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         unsigned char bytes[4];
@@ -395,14 +397,14 @@ TEST_SUITE ("RgbaColourTests")
     {
         for (int i = 0; i < 1000; i++)
         {
-            OscArgument argument1;
-            RgbaColour colour (rand() % 255, rand() % 255, rand() % 255, rand() % 255);
+            osc::Argument argument1;
+            osc::RgbaColour colour (rand() % 255, rand() % 255, rand() % 255, rand() % 255);
             argument1.setRgbaColour (colour);
             CHECK_EQ (argument1.getRgbaColour().red, colour.red);
             CHECK_EQ (argument1.getRgbaColour().green, colour.green);
             CHECK_EQ (argument1.getRgbaColour().blue, colour.blue);
             CHECK_EQ (argument1.getRgbaColour().alpha, colour.alpha);
-            CHECK_EQ (argument1.getType(), OscArgument::RgbaColourTypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::RgbaColour);
             CHECK_EQ (argument1.getEncodedSize(), 4);
         }
     }
@@ -413,14 +415,14 @@ TEST_SUITE ("MidiMessageTests")
 {
     TEST_CASE ("OscArgumentMidiMessageTests1")
     {
-        OscArgument argument;
-        MidiMessageData m = { 0x00, 0x00, 0x00, 0x00 };
+        osc::Argument argument;
+        osc::MidiMessage m = { 0x00, 0x00, 0x00, 0x00 };
         argument.setMidiMessage (m);
         CHECK_EQ (argument.getMidiMessage().portID, m.portID);
         CHECK_EQ (argument.getMidiMessage().status, m.status);
         CHECK_EQ (argument.getMidiMessage().data1, m.data1);
         CHECK_EQ (argument.getMidiMessage().data2, m.data2);
-        CHECK_EQ (argument.getType(), OscArgument::MidiMessageTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::MidiMessage);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -433,14 +435,14 @@ TEST_SUITE ("MidiMessageTests")
 
     TEST_CASE ("OscArgumentCharacterTests2")
     {
-        OscArgument argument;
-        MidiMessageData m = { 0x56, 0x78, 0x7C, 0x02 };
+        osc::Argument argument;
+        osc::MidiMessage m = { 0x56, 0x78, 0x7C, 0x02 };
         argument.setMidiMessage (m);
         CHECK_EQ (argument.getMidiMessage().portID, m.portID);
         CHECK_EQ (argument.getMidiMessage().status, m.status);
         CHECK_EQ (argument.getMidiMessage().data1, m.data1);
         CHECK_EQ (argument.getMidiMessage().data2, m.data2);
-        CHECK_EQ (argument.getType(), OscArgument::MidiMessageTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::MidiMessage);
         CHECK_EQ (argument.getEncodedSize(), 4);
         
         char bytes[4];
@@ -455,15 +457,15 @@ TEST_SUITE ("MidiMessageTests")
     {
         for (int i = 0; i < 1000; i++)
         {
-            OscArgument argument1;
-            MidiMessageData m (rand() % 255, rand() % 255, rand() % 255, rand() % 255);
+            osc::Argument argument1;
+            osc::MidiMessage m (rand() % 255, rand() % 255, rand() % 255, rand() % 255);
 
             argument1.setMidiMessage (m);
             CHECK_EQ (argument1.getMidiMessage().portID, m.portID);
             CHECK_EQ (argument1.getMidiMessage().status, m.status);
             CHECK_EQ (argument1.getMidiMessage().data1, m.data1);
             CHECK_EQ (argument1.getMidiMessage().data2, m.data2);
-            CHECK_EQ (argument1.getType(), OscArgument::MidiMessageTypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::MidiMessage);
             CHECK_EQ (argument1.getEncodedSize(), 4);
         }
     }
@@ -474,9 +476,9 @@ TEST_SUITE ("StringTests")
 {
     TEST_CASE ("OscArgumentStringTests1")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setString ("OSC");
-        CHECK_EQ (argument.getType(), OscArgument::StringTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::String);
         CHECK_EQ (argument.getEncodedSize(), 4);
         CHECK_EQ (argument.getString(), "OSC");
         
@@ -490,9 +492,9 @@ TEST_SUITE ("StringTests")
 
     TEST_CASE ("OscArgumentStringTests2")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setString ("data");
-        CHECK_EQ (argument.getType(), OscArgument::StringTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::String);
         CHECK_EQ (argument.getEncodedSize(), 8);
         CHECK_EQ (argument.getString(), "data");
         
@@ -510,9 +512,9 @@ TEST_SUITE ("StringTests")
 
     TEST_CASE ("OscArgumentStringTests3")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setAlternateString ("alt");
-        CHECK_EQ (argument.getType(), OscArgument::AlternateStringTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::AlternateString);
         CHECK_EQ (argument.getEncodedSize(), 4);
         CHECK_EQ (argument.getAlternateString(), "alt");
         
@@ -539,9 +541,9 @@ TEST_SUITE ("StringTests")
             if (sizeInBytes % 4 != 0)
                 sizeInBytes = sizeInBytes + (4 - (sizeInBytes % 4));
             
-            OscArgument argument1;
+            osc::Argument argument1;
             argument1.setString (s);
-            CHECK_EQ (argument1.getType(), OscArgument::StringTypeTag);
+            CHECK_EQ (argument1.getType(), osc::TypeTag::String);
             CHECK_EQ (argument1.getEncodedSize(), sizeInBytes);
             CHECK_EQ (argument1.getString(), s);
         }
@@ -555,14 +557,14 @@ TEST_SUITE ("BlobTests")
     {
         // test blob with size multiple of 8
         const char text1[] = {'H','i',' ','S','e','b','!','!'};
-        OscArgument argument1;
+        osc::Argument argument1;
         argument1.setBlob (text1, sizeof (text1));
-        CHECK_EQ (argument1.getType(), OscArgument::OscArgument::BlobTypeTag);
+        CHECK_EQ (argument1.getType(), osc::TypeTag::Blob);
         CHECK_EQ (argument1.getEncodedSize(), 12);
-        CHECK_EQ (argument1.getBlobSize(), 8);
+        CHECK_EQ (argument1.getBlob().size(), 8);
         
         char blobDataRetrieved[8];
-        argument1.getBlobData (blobDataRetrieved);
+        std::copy (argument1.getBlob().begin(), argument1.getBlob().end(), blobDataRetrieved);
         
         for (int i = 0; i < 8; i++)
             CHECK_EQ (blobDataRetrieved[i], text1[i]);
@@ -572,11 +574,11 @@ TEST_SUITE ("BlobTests")
     {
         // test for blob with padding
         const char text2[] = {'H','i',' ','S','e','b','!','!', '!'};
-        OscArgument argument;
+        osc::Argument argument;
         argument.setBlob (text2, sizeof (text2));
-        CHECK_EQ (argument.getType(), OscArgument::OscArgument::BlobTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Blob);
         CHECK_EQ (argument.getEncodedSize(), 16);
-        CHECK_EQ (argument.getBlobSize(), 9);
+        CHECK_EQ (argument.getBlob().size(), 9);
         
         char bytes[16];
         argument.encode (bytes, sizeof (bytes));
@@ -595,7 +597,7 @@ TEST_SUITE ("BlobTests")
         CHECK_EQ (bytes[15], 0);
         
         char blobDataRetrieved[9];
-        argument.getBlobData (blobDataRetrieved);
+        std::copy (argument.getBlob().begin(), argument.getBlob().end(), blobDataRetrieved);
         
         for (int i = 0; i < 9; i++)
             CHECK_EQ (blobDataRetrieved[i], text2[i]);
@@ -607,48 +609,48 @@ TEST_SUITE ("OtherTypes")
 {
     TEST_CASE ("OscArgumentBoolTests")
     {
-        OscArgument argument1;
+        osc::Argument argument1;
         argument1.setBool (true);
         CHECK_EQ (argument1.getBool(), true);
-        CHECK_EQ (argument1.getType(), OscArgument::TrueTypeTag);
+        CHECK_EQ (argument1.getType(), osc::TypeTag::BoolTrue);
         CHECK_EQ (argument1.getEncodedSize(), 0);
         
-        OscArgument argument2;
+        osc::Argument argument2;
         argument2.setBool (false);
         CHECK_EQ (argument2.getBool(), false);
-        CHECK_EQ (argument2.getType(), OscArgument::FalseTypeTag);
+        CHECK_EQ (argument2.getType(), osc::TypeTag::BoolFalse);
         CHECK_EQ (argument2.getEncodedSize(), 0);
     }
 
     TEST_CASE ("OscArgumentNilTests")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setNil();
-        CHECK_EQ (argument.getType(), OscArgument::NilTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Null);
         CHECK_EQ (argument.getEncodedSize(), 0);
     }
 
     TEST_CASE ("OscArgumentInfinitumTests")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setInfinitum();
-        CHECK_EQ (argument.getType(), OscArgument::InfinitumTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::Infinitum);
         CHECK_EQ (argument.getEncodedSize(), 0);
     }
 
     TEST_CASE ("OscArgumentBeginArrayTests")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setBeginArray();
-        CHECK_EQ (argument.getType(), OscArgument::BeginArrayTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::BeginArray);
         CHECK_EQ (argument.getEncodedSize(), 0);
     }
 
     TEST_CASE ("OscArgumentEndArrayTests")
     {
-        OscArgument argument;
+        osc::Argument argument;
         argument.setEndArray();
-        CHECK_EQ (argument.getType(), OscArgument::EndArrayTypeTag);
+        CHECK_EQ (argument.getType(), osc::TypeTag::EndArray);
         CHECK_EQ (argument.getEncodedSize(), 0);
     }
 
@@ -656,15 +658,15 @@ TEST_SUITE ("OtherTypes")
     {
         {
             int value = -42;
-            OscArgument arg (value);
+            osc::Argument arg (value);
             
-            OscArgument copy = arg;
-            CHECK_EQ (copy.getType(), OscArgument::Int32TypeTag);
+            osc::Argument copy = arg;
+            CHECK_EQ (copy.getType(), osc::TypeTag::Int32);
             CHECK_EQ (copy.getInt32(), value);
             
-            OscArgument assignment ("this will be overwritten!");
+            osc::Argument assignment ("this will be overwritten!");
             assignment = copy;
-            CHECK_EQ (assignment.getType(), OscArgument::Int32TypeTag);
+            CHECK_EQ (assignment.getType(), osc::TypeTag::Int32);
             CHECK_EQ (assignment.getInt32(), value);
         }
         {
@@ -673,18 +675,18 @@ TEST_SUITE ("OtherTypes")
             for (auto& c : blob)
                 c = rand();
 
-            OscArgument arg (blob.data(), numBytes);
+            osc::Argument arg (blob.data(), numBytes);
             for (int i = 0; i < numBytes; i++)
                 CHECK_EQ (blob[i], arg.getBlob()[i]);
 
-            OscArgument copy (arg);
-            CHECK_EQ (copy.getType(), OscArgument::OscArgument::BlobTypeTag);
+            osc::Argument copy (arg);
+            CHECK_EQ (copy.getType(), osc::TypeTag::Blob);
             for (int i = 0; i < numBytes; i++)
                 CHECK_EQ (copy.getBlob()[i], blob[i]);
             
-            OscArgument assignment ("this will be overwritten!");
+            osc::Argument assignment ("this will be overwritten!");
             assignment = copy;
-            CHECK_EQ (assignment.getType(), OscArgument::OscArgument::BlobTypeTag);
+            CHECK_EQ (assignment.getType(), osc::TypeTag::Blob);
             for (int i = 0; i < numBytes; i++)
                 CHECK_EQ (assignment.getBlob()[i], blob[i]);
         }
@@ -692,8 +694,8 @@ TEST_SUITE ("OtherTypes")
 
     TEST_CASE ("OscArgumentEqualityTests")
     {
-        OscArgument a1;
-        OscArgument a2;
+        osc::Argument a1;
+        osc::Argument a2;
         
         a1.setInt32 (1);
         a2.setInt32 (1);
@@ -818,5 +820,51 @@ TEST_SUITE ("OtherTypes")
         a2.setEndArray ();
         CHECK_EQ (a1 == a2, true);
         CHECK_EQ (a1 != a2, false);
+    }
+}
+//=============================================================
+TEST_SUITE ("Argument behaviour")
+{
+    TEST_CASE ("Types are deduced from C++ values")
+    {
+        using osc::TypeTag;
+        CHECK (osc::Argument().getType() == TypeTag::Null);
+        CHECK (osc::Argument ("text").getType() == TypeTag::String);
+        CHECK (osc::Argument (std::string ("text")).getType() == TypeTag::String);
+        CHECK (osc::Argument (true).getType() == TypeTag::BoolTrue);
+        CHECK (osc::Argument (false).getType() == TypeTag::BoolFalse);
+        CHECK (osc::Argument ('c').getType() == TypeTag::Character);
+        CHECK (osc::Argument (uint8_t { 200 }).getInt32() == 200);
+        CHECK (osc::Argument (1).getType() == TypeTag::Int32);
+        CHECK (osc::Argument (1LL).getType() == TypeTag::Int64);
+        CHECK (osc::Argument (1.0f).getType() == TypeTag::Float32);
+        CHECK (osc::Argument (1.0).getType() == TypeTag::Float64);
+    }
+
+    TEST_CASE ("Setting a value replaces the old one")
+    {
+        osc::Argument argument ("ab", 2);
+        argument.setBlob ("cd", 2);
+        CHECK (argument.getBlob() == osc::Blob { 'c', 'd' });
+        argument.setInt32 (3);
+        CHECK (argument.isInt32());
+        CHECK_FALSE (argument.isBlob());
+    }
+
+    TEST_CASE ("Reading the wrong type throws")
+    {
+        CHECK_THROWS_AS (osc::Argument (1).getFloat32(), std::bad_variant_access);
+        CHECK_THROWS_AS (osc::Argument (1).getString(), std::bad_variant_access);
+        CHECK_THROWS_AS (osc::Argument ("text").getAlternateString(), std::bad_variant_access);
+    }
+
+    TEST_CASE ("Strings end at the first null character")
+    {
+        CHECK (osc::Argument (std::string ("ab\0cd", 5)).getString() == "ab");
+    }
+
+    TEST_CASE ("Blobs are printed as unsigned bytes")
+    {
+        CHECK (osc::Argument ("\xff\x01", 2).asString() == "blob[0xff,0x01]");
     }
 }

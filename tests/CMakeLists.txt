@@ -1,11 +1,14 @@
 add_executable (Tests
     main.cpp
-    Test_OscArgument.cpp
-    Test_OscBundle.cpp
-    Test_OscMessage.cpp
-    Test_OscSlip.cpp
+    TestHelpers.h
+    Test_Argument.cpp
+    Test_Bundle.cpp
+    Test_Decoding.cpp
+    Test_Message.cpp
+    Test_Slip.cpp
+    Test_TimeTag.cpp
 )
 
 target_include_directories (Tests SYSTEM PRIVATE doctest)
-target_link_libraries (Tests PRIVATE oscpp::core)
+target_link_libraries (Tests PRIVATE oscpp::core oscpp::slip)
 add_test (NAME Tests COMMAND Tests)

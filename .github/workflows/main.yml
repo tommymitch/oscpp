@@ -2,28 +2,32 @@ name: Build and Test
 
 on:
   push:
-    branches: [ master, develop ]
+    branches: [ main ]
   pull_request:
-    branches: [ master, develop ]
+    branches: [ main ]
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            sanitize: ON
+          - os: macos-latest
+            sanitize: ON
+          - os: windows-latest
+            sanitize: OFF
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DOSCPP_SANITIZE=${{ matrix.sanitize }} -DCMAKE_BUILD_TYPE=Debug
 
       - name: Build
-        run: |
-          mkdir build
-          cd build
-          cmake .. -D BUILD_TESTS=ON
-          cmake --build .
-          
-      - name: Unit Tests
-        run: |
-          cd build
-          ctest -C Debug -VV
+        run: cmake --build build --config Debug
+
+      - name: Test
+        run: ctest --test-dir build -C Debug --output-on-failure

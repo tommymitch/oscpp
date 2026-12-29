@@ -12,9 +12,7 @@
 //------------------------------------------------------------------------------
 // Includes
 
-#include "OscCommon.h"
-#include "OscError.h"
-#include <stdbool.h>
+#include "Error.h"
 #include <stddef.h>
 
 //------------------------------------------------------------------------------
@@ -24,7 +22,7 @@ bool OscAddressMatch(const char * oscAddressPattern, const char * const oscAddre
 bool OscAddressMatchPartial(const char * oscAddressPattern, const char * const oscAddress);
 bool OscAddressIsLiteral(const char * oscAddressPattern);
 unsigned int OscAddressGetNumberOfParts(const char * oscAddressPattern);
-OscError OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned int index, char * const destination, const size_t destinationSize);
+osc::Error OscAddressGetPartAtIndex(const char * oscAddressPattern, const unsigned int index, char * const destination, const size_t destinationSize);
 
 #endif
 
