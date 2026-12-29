@@ -2,8 +2,6 @@
 
 A portable C++17 library for [Open Sound Control](https://opensoundcontrol.stanford.edu/spec-1_0.html). It encodes and decodes OSC 1.0 messages and bundles, including all of the optional argument types, matches address patterns, and sends and receives over UDP and serial.
 
-Inspired by Seb Madgwick's [OSC99](https://github.com/xioTechnologies/OSC99).
-
 ## Using it
 
 ```cpp
@@ -93,7 +91,23 @@ target_link_libraries (your_target PRIVATE oscpp::udp oscpp::serial) # or just o
 - `transport/connection/` - the interface shared by every type of connection. CMake target: `oscpp::connection`
 - `transport/udp/` - UDP connections. CMake target: `oscpp::udp`
 - `transport/serial/` - serial connections, using SLIP. CMake target: `oscpp::serial`
+- `examples/` - example programs
 - `tests/` - unit tests
+
+## Trying it out
+
+`osctool` prints the messages that arrive over UDP or serial, and sends the ones that you type. It's useful for testing a device, and its source in `examples/osctool.cpp` shows how to use the library.
+
+```
+cmake -S . -B build -DBUILD_EXAMPLES=ON
+cmake --build build
+
+build/examples/osctool ports
+build/examples/osctool serial /dev/cu.usbmodem101
+build/examples/osctool udp 127.0.0.1 8000 9000
+```
+
+With Visual Studio, the program is in `build/examples/Debug` instead. Once it's connected, type a message such as `/led 1` and press Enter to send it.
 
 ## Running the tests
 
@@ -104,3 +118,9 @@ ctest --test-dir build -C Debug --output-on-failure
 ```
 
 Add `-DOSCPP_SANITIZE=ON` to check for memory errors and undefined behaviour with GCC or Clang.
+
+## Credits
+
+OSC++ was originally written by Tom Mitchell and Adam Stark for [MiMU Gloves](https://mimugloves.com). It was inspired by Seb Madgwick's [OSC99](https://github.com/xioTechnologies/OSC99), which the original address matching came from.
+
+The tests use [doctest](https://github.com/doctest/doctest) by Viktor Kirilov.
