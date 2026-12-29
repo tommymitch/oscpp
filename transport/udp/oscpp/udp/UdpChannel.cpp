@@ -60,6 +60,9 @@ namespace
 
     std::optional<sockaddr_in> findAddress (const std::string& host, uint16_t port)
     {
+        if (host.empty()) // Windows would use this computer's own address
+            return {};
+
         prepareSockets();
 
         addrinfo hints {};
