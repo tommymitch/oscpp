@@ -11,9 +11,9 @@
 #pragma once
 
 #include "../JuceLibraryCode/JuceHeader.h"
-#include "../OscMessage.h"
-#include "../OscBundle.h"
-#include "../OscContent.h"
+#include "OscMessage.h"
+#include "OscBundle.h"
+#include "OscContent.h"
 
 class OscSender
 {

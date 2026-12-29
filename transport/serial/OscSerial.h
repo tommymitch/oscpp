@@ -8,9 +8,9 @@
   ==============================================================================
 */
 
-#include "serialport/SerialPort.h"
+#include "SerialPort.h"
 #include "../OscConnection.h"
-#include "../OscMessage.h"
+#include "OscMessage.h"
 
 #pragma once
 

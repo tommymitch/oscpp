@@ -8,12 +8,17 @@ The following definitions may be modified in OscCommon.h as required by the user
 Inspired by Seb Madgwick's OSC99
 https://github.com/xioTechnologies/OSC99
 
+## Layout
+
+- `core/` - messages, bundles, arguments, addresses and SLIP. No dependencies. CMake target: `oscpp::core`
+- `transport/` - the connection interface, with UDP in `udp/` and serial in `serial/`. Not built by CMake yet, as it still depends on JUCE
+- `tests/` - unit tests for `core/`
 
 ## To Run Tests
 
 To run the tests via cmake...
 
-	mkdir build && cd build
-    cmake .. -DBUILD_TESTS=ON 
+    mkdir build && cd build
+    cmake .. -DBUILD_TESTS=ON
     cmake --build .
     ctest -C Debug -VV

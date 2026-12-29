@@ -11,8 +11,8 @@
 #pragma once
 
 #include "../JuceLibraryCode/JuceHeader.h"
-#include "../OscMessage.h"
-#include "../OscBundle.h"
+#include "OscMessage.h"
+#include "OscBundle.h"
 
 
 class OscReceiver : private Thread

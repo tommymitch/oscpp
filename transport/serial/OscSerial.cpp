@@ -9,7 +9,7 @@
 */
 
 #include "OscSerial.h"
-#include "../OscBundle.h"
+#include "OscBundle.h"
 
 OscSerial::OscSerial()
 {
