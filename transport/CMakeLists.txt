@@ -1,3 +1,5 @@
 add_subdirectory (slip)
+add_subdirectory (connection)
+add_subdirectory (udp)
 
-# udp/ and serial/ are not built yet: they still depend on JUCE and on the old core API.
+# serial/ is not built yet: it still depends on JUCE and on the old core API.

@@ -28,18 +28,45 @@ Check an argument's type before reading it: reading the wrong type throws `std::
 
 `matches()` handles all of the OSC wildcards, so a message sent to `/synth/*` or `/{synth,mixer}/filter` also matches `/synth/filter`. It includes the `//` wildcard from OSC 1.1.
 
+Sending and receiving over UDP:
+
+```cpp
+#include <oscpp/udp/UdpConnection.h>
+
+struct Printer : osc::Connection::Listener
+{
+    // called on the connection's receive thread
+    void messageReceived (const osc::Message& message, osc::TimeTag) override
+    {
+        std::cout << message.toString() << std::endl;
+    }
+};
+
+Printer printer;
+osc::UdpConnection connection;
+connection.addListener (printer);
+
+// send to port 8000 on this computer, and receive on port 9000
+if (const auto status = connection.connect ({ "127.0.0.1", 8000, 9000 }))
+    connection.send (osc::Message ("/hello", 1));
+else
+    std::cerr << status.getErrorMessage();
+```
+
 With CMake:
 
 ```cmake
 add_subdirectory (oscpp)
-target_link_libraries (your_target PRIVATE oscpp::core)
+target_link_libraries (your_target PRIVATE oscpp::udp) # or just oscpp::core
 ```
 
 ## Layout
 
 - `core/` - messages, bundles, arguments and addresses. No dependencies. CMake target: `oscpp::core`
 - `transport/slip/` - SLIP framing, for sending packets over streams such as serial. No dependencies, so it can be used on its own. CMake target: `oscpp::slip`
-- `transport/udp/` and `transport/serial/` - UDP and serial connections. These are waiting to be rewritten without JUCE and aren't built yet
+- `transport/connection/` - the interface shared by every type of connection. CMake target: `oscpp::connection`
+- `transport/udp/` - UDP connections. CMake target: `oscpp::udp`
+- `transport/serial/` - serial connections. This is waiting to be rewritten without JUCE and isn't built yet
 - `tests/` - unit tests
 
 ## Running the tests
