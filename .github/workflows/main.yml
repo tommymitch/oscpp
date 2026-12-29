@@ -21,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Configure
         run: cmake -S . -B build -DBUILD_TESTS=ON -DOSCPP_SANITIZE=${{ matrix.sanitize }} -DCMAKE_BUILD_TYPE=Debug
