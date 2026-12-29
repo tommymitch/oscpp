@@ -1,0 +1,16 @@
+xcuserdata
+.DS_Store
+
+build
+
+*.o
+*.dylib
+
+*.xcworkspace
+
+tests/OscEncoder/Build
+tests/OscppTests/Build
+tests/OscSocketTests/Builds/MacOSX/Build
+tests/OscSerialTests/Builds/MacOSX/Build
+
+
