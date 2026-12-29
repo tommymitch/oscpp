@@ -1,6 +1,6 @@
 # OSC++
 
-A portable C++17 library for [Open Sound Control](https://opensoundcontrol.stanford.edu/spec-1_0.html). It encodes and decodes OSC 1.0 messages and bundles, including all of the optional argument types, and provides SLIP framing for sending OSC over serial connections.
+A portable C++17 library for [Open Sound Control](https://opensoundcontrol.stanford.edu/spec-1_0.html). It encodes and decodes OSC 1.0 messages and bundles, including all of the optional argument types, matches address patterns, and sends and receives over UDP and serial.
 
 Inspired by Seb Madgwick's [OSC99](https://github.com/xioTechnologies/OSC99).
 
@@ -64,11 +64,26 @@ if (const auto status = sender.connect ("127.0.0.1", 8000))
     sender.send (osc::Message ("/hello", 1));
 ```
 
+Serial works in the same way as `UdpConnection`, and uses 115200 baud, 8 data bits, no parity and 1 stop bit unless you change the settings:
+
+```cpp
+#include <oscpp/serial/SerialConnection.h>
+
+osc::SerialConnection connection;
+connection.addListener (printer);
+
+for (const auto& name : osc::SerialConnection::getAvailablePorts())
+    std::cout << name << std::endl;
+
+if (const auto status = connection.connect ({ "/dev/cu.usbmodem101" })) // or "COM3" on Windows
+    connection.send (osc::Message ("/led", 1));
+```
+
 With CMake:
 
 ```cmake
 add_subdirectory (oscpp)
-target_link_libraries (your_target PRIVATE oscpp::udp) # or just oscpp::core
+target_link_libraries (your_target PRIVATE oscpp::udp oscpp::serial) # or just oscpp::core
 ```
 
 ## Layout
@@ -77,7 +92,7 @@ target_link_libraries (your_target PRIVATE oscpp::udp) # or just oscpp::core
 - `transport/slip/` - SLIP framing, for sending packets over streams such as serial. No dependencies, so it can be used on its own. CMake target: `oscpp::slip`
 - `transport/connection/` - the interface shared by every type of connection. CMake target: `oscpp::connection`
 - `transport/udp/` - UDP connections. CMake target: `oscpp::udp`
-- `transport/serial/` - serial connections. This is waiting to be rewritten without JUCE and isn't built yet
+- `transport/serial/` - serial connections, using SLIP. CMake target: `oscpp::serial`
 - `tests/` - unit tests
 
 ## Running the tests
