@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Address.h"
 #include "Argument.h"
 #include "Error.h"
 
@@ -52,7 +53,12 @@ public:
         parts must start with a slash. */
     Error appendAddressPattern (std::string_view partsToAppend);
 
-    /** Returns true if the address pattern is exactly the same as this text. */
+    /** Returns true if this message is meant for an address, taking any wildcards in the message's
+        address pattern into account. See Address.h for the wildcards. Not real-time safe, as it
+        allocates memory if there are any. */
+    bool matches (std::string_view address) const    { return addressMatches (addressPattern, address); }
+
+    /** Returns true if the address pattern is exactly the same as this text, ignoring wildcards. */
     bool hasAddressPattern (std::string_view text) const noexcept    { return addressPattern == text; }
 
     //==============================================================================================

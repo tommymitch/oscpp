@@ -17,14 +17,16 @@ std::vector<char> data = message.encode();
 if (auto packet = osc::Packet::decode (data.data(), data.size()))
     packet->forEachMessage ([] (const osc::Message& m, osc::TimeTag timeTag)
     {
-        if (m.getNumberOfArguments() > 0 && m[0].isFloat32())
-            use (m.getAddressPattern(), m[0].getFloat32());
+        if (m.matches ("/synth/filter") && m.getNumberOfArguments() > 0 && m[0].isFloat32())
+            setFilter (m[0].getFloat32());
     });
 else
     std::cerr << osc::getDescription (packet.getError());
 ```
 
 Check an argument's type before reading it: reading the wrong type throws `std::bad_variant_access`.
+
+`matches()` handles all of the OSC wildcards, so a message sent to `/synth/*` or `/{synth,mixer}/filter` also matches `/synth/filter`. It includes the `//` wildcard from OSC 1.1.
 
 With CMake:
 

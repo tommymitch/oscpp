@@ -21,8 +21,6 @@ enum class Error
     AddressDoesNotStartWithSlash,
     AddressContainsNull,
     AddressIsUnterminated,
-    AddressPartNotFound,
-    DestinationTooSmall,
 
     // Messages
     MissingTypeTagString,

@@ -16,8 +16,6 @@ const char* getDescription (Error error) noexcept
         case Error::AddressDoesNotStartWithSlash: return "The address does not start with a slash";
         case Error::AddressContainsNull:          return "The address contains a null character";
         case Error::AddressIsUnterminated:        return "The address is not null terminated";
-        case Error::AddressPartNotFound:          return "The address does not have a part at that index";
-        case Error::DestinationTooSmall:          return "The destination is too small";
 
         case Error::MissingTypeTagString:         return "The message has no type tag string";
         case Error::TypeTagStringIsUnterminated:  return "The type tag string is not null terminated";

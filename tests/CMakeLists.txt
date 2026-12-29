@@ -1,6 +1,7 @@
 add_executable (Tests
     main.cpp
     TestHelpers.h
+    Test_Address.cpp
     Test_Argument.cpp
     Test_Bundle.cpp
     Test_Decoding.cpp
