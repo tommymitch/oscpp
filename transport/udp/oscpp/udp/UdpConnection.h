@@ -12,7 +12,7 @@ namespace osc
  * Sends and receives OSC over UDP, using IPv4.
  *
  * One socket is used for both directions, so other programs can reply to the port that a message came
- * from.
+ * from. To only send, use UdpSender instead, which doesn't need a thread.
  *
  * @code
  * osc::UdpConnection connection;
@@ -37,6 +37,9 @@ public:
         /** The port to receive on, or 0 to use any that is free. */
         uint16_t localPort = 0;
     };
+
+    /** Returns the settings for receiving on a port without being able to send. */
+    static Settings receiveOnly (uint16_t localPort)    { return { {}, 0, localPort }; }
 
     UdpConnection() = default;
     ~UdpConnection() override;

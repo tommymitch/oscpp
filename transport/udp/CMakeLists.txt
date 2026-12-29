@@ -1,7 +1,11 @@
 # Sends and receives OSC over UDP.
 add_library (oscpp_udp STATIC
+    oscpp/udp/UdpChannel.cpp
+    oscpp/udp/UdpChannel.h
     oscpp/udp/UdpConnection.cpp
     oscpp/udp/UdpConnection.h
+    oscpp/udp/UdpSender.cpp
+    oscpp/udp/UdpSender.h
 )
 add_library (oscpp::udp ALIAS oscpp_udp)
 

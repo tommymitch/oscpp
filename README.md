@@ -53,6 +53,17 @@ else
     std::cerr << status.getErrorMessage();
 ```
 
+To only receive, use `connection.connect (osc::UdpConnection::receiveOnly (9000))`. To only send, use `osc::UdpSender`, which doesn't need a thread:
+
+```cpp
+#include <oscpp/udp/UdpSender.h>
+
+osc::UdpSender sender;
+
+if (const auto status = sender.connect ("127.0.0.1", 8000))
+    sender.send (osc::Message ("/hello", 1));
+```
+
 With CMake:
 
 ```cmake
