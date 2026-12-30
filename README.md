@@ -1,4 +1,4 @@
-# OSC++
+# oscpp
 
 A portable C++17 library for [Open Sound Control](https://opensoundcontrol.stanford.edu/spec-1_0.html). It encodes and decodes OSC 1.0 messages and bundles, including all of the optional argument types, matches address patterns, and sends and receives over UDP and serial.
 
@@ -121,6 +121,6 @@ Add `-DOSCPP_SANITIZE=ON` to check for memory errors and undefined behaviour wit
 
 ## Credits
 
-OSC++ was originally written by Tom Mitchell and Adam Stark for [MiMU Gloves](https://mimugloves.com). It was inspired by Seb Madgwick's [OSC99](https://github.com/xioTechnologies/OSC99), which the original address matching came from.
+oscpp was originally written by Tom Mitchell and Adam Stark for [MiMU Gloves](https://mimugloves.com). It was inspired by Seb Madgwick's [OSC99](https://github.com/xioTechnologies/OSC99), which the original address matching came from.
 
 The tests use [doctest](https://github.com/doctest/doctest) by Viktor Kirilov.
